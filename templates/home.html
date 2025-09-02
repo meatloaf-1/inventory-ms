@@ -1,5 +1,40 @@
-{% extends "base.html" %}
-{% block content %}
-<h1>Welcome to Product Inventory Manager</h1>
-<p>Beginner-friendly CRUD app using Flask + SQLite.</p>
-{% endblock %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Inventory MS</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+            <a href="{{ url_for('inventory') }}">Inventory Management</a>
+        </nav>
+    </header>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <ul class="flash">
+            {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+        {% block content %}
+        <h1>Inventory MS</h1>
+        <p>Welcome to Inventory-MS. This is a simple project showcasing CRUD operations using Flask and SQLite.</p>
+        {% endblock %}
+    </main>
+    <footer>
+        <small>© {{ 2025 }} Flask + SQLite Demo</small>
+    </footer>
+</body>
+
+</html>

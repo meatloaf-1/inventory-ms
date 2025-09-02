@@ -1,22 +1,21 @@
 import sqlite3
 from pathlib import Path
 
-DB=Path("data/inventory.db")
-DB.parent.mkdir(exist_ok=True)
+DB_PATH = Path("data/products.db")
+DB_PATH.parent.mkdir(exist_ok=True)
 
-schema="""
+schema = """
 CREATE TABLE IF NOT EXISTS products (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    sku TEXT NOT NULL UNIQUE,
-    price REAL,
-    quantity INTEGER,
-    category TEXT
+  product_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  product_name TEXT NOT NULL,
+  quantity integer required,
+  price decimal required
 );
 """
 
-with sqlite3.connect(DB) as conn:
-    conn.execute(schema)
+with sqlite3.connect(DB_PATH) as conn:
+    cur = conn.cursor()
+    cur.execute(schema)
     conn.commit()
 
-print (f"Initialized DB at {DB.resolve()}")
+print(f"Initialized DB at {DB_PATH.resolve()}")

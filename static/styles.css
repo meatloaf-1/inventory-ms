@@ -2,15 +2,14 @@ body { font-family: system-ui, Arial, sans-serif; margin: 0; color:#1a1a1a; }
 header { background:#111; padding:10px; }
 nav a { color:#fff; margin-right:14px; text-decoration:none; }
 main { max-width: 920px; margin: 24px auto; padding: 0 16px; }
-h1, h2 { margin: 8px 0 12px; }
-.card { display:grid; gap:10px; max-width:520px; padding:12px; border: ipx solid #ddd;
-border-radius:8px; }
-input, button { padding: 10px; font-size:14px; }
+h1,h2 { margin: 8px 0 12px; }
+.card { display:grid; gap:10px; max-width:520px; padding:12px; border:1px solid #ddd; border-radius:8px; }
+input, button { padding:10px; font-size:14px; }
 button { cursor:pointer; }
-table { width:100%; border-collapse: collapse; margin-top: 12px; }
-th, td { border:ipx solid #e5e5e5; padding:8px; text-align:left; }
+table { width:100%; border-collapse: collapse; margin-top:12px; }
+th, td { border:1px solid #e5e5e5; padding:8px; text-align:left; }
 .flash { list-style:none; padding:0; }
-.flash li { margin:8px 0; padding:8px; border-radius: 6px; }
-.flash .success { background:#e7f7ec; border:ipx solid #a9e4b8; }
-.flash .error { background:#fdecec; border:ipx solid #f3b1b1; }
-footer { text-align:center; padding:24px e; color:#555; }
+.flash li { margin:8px 0; padding:8px; border-radius:6px; }
+.flash .success { background:#e7f7ec; border:1px solid #a9e4b8; }
+.flash .error { background:#fdecec; border:1px solid #f3b1b1; }
+footer { text-align:center; padding:24px 0; color:#555; }
